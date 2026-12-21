@@ -1,0 +1,77 @@
+:root {
+  --brand: #ff5a5f; /* 브랜드 색: 로고, 주요 버튼, 할인율 */
+  --brand-dark: #e8484d;
+  --bg: #ffffff;
+  --surface: #f7f7f9;
+  --border: #e6e6ea;
+  --text: #1d1d22;
+  --text-muted: #8a8a94;
+  --danger: #d64545;
+  --success: #1f8f4e;
+  --radius: 8px;
+  --container: 1200px;
+  color-scheme: light;
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); }
+h1, h2, p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; }
+
+/* ---------- 공통 레이아웃 ---------- */
+.app { min-height: 100vh; display: flex; flex-direction: column; }
+.container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 20px; }
+.main { flex: 1; padding-top: 32px; padding-bottom: 64px; }
+
+/* 헤더 */
+.header { border-bottom: 1px solid var(--border); background: var(--bg); position: sticky; top: 0; z-index: 10; }
+.header-inner { display: flex; align-items: center; gap: 32px; height: 72px; }
+.logo { font-size: 24px; font-weight: 800; color: var(--brand); letter-spacing: -0.5px; white-space: nowrap; }
+.search { flex: 1; max-width: 480px; display: flex; border: 2px solid var(--brand); border-radius: 999px; overflow: hidden; }
+.search input { flex: 1; border: none; padding: 10px 18px; font-size: 14px; outline: none; min-width: 0; }
+.search button { border: none; background: none; padding: 0 16px; font-size: 16px; }
+.header-menu { margin-left: auto; display: flex; gap: 20px; font-size: 14px; white-space: nowrap; }
+.header-menu a:hover { color: var(--brand); }
+.cart-link { position: relative; }
+.cart-count {
+  position: absolute; top: -8px; right: -16px; min-width: 18px; height: 18px; padding: 0 5px;
+  border-radius: 999px; background: var(--brand); color: #fff; font-size: 11px; line-height: 18px; text-align: center;
+}
+
+/* 카테고리 메뉴 */
+.category-nav { border-bottom: 1px solid var(--border); }
+.category-inner { display: flex; gap: 4px; height: 48px; align-items: stretch; overflow-x: auto; }
+.category-link {
+  display: flex; align-items: center; padding: 0 16px; font-size: 15px; font-weight: 600;
+  color: var(--text-muted); border-bottom: 3px solid transparent;
+}
+.category-link:hover { color: var(--text); }
+.category-link.active { color: var(--text); border-bottom-color: var(--brand); }
+
+/* 푸터 */
+.footer { background: var(--surface); border-top: 1px solid var(--border); padding: 32px 0; font-size: 13px; color: var(--text-muted); }
+.footer p + p { margin-top: 6px; }
+.footer-brand { font-weight: 800; color: var(--text); font-size: 15px; }
+.footer-note { font-size: 12px; }
+
+/* ---------- 공통 요소 ---------- */
+.page-title { font-size: 26px; font-weight: 700; margin-bottom: 24px; }
+.btn-primary {
+  display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 24px;
+  border: none; border-radius: var(--radius); background: var(--brand); color: #fff; font-weight: 600;
+}
+.btn-primary:hover { background: var(--brand-dark); }
+
+/* 뼈대 단계 임시 화면 */
+.placeholder { display: grid; gap: 16px; }
+.placeholder-box {
+  display: flex; align-items: center; justify-content: center; min-height: 120px;
+  border: 1px dashed var(--border); border-radius: var(--radius); color: var(--text-muted); font-size: 14px;
+}
+
+/* 404 */
+.not-found { text-align: center; padding: 80px 0; }
+.not-found h1 { font-size: 24px; margin-bottom: 12px; }
+.not-found p { color: var(--text-muted); margin-bottom: 28px; }
