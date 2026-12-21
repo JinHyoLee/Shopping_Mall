@@ -41,3 +41,11 @@ npm run dev
 | | 장바구니 | 예정 |
 | | 로그인 · 주문 | 예정 |
 | | 마이페이지 · 메인 | 예정 |
+
+## 데모영상
+
+
+
+https://github.com/user-attachments/assets/fc3a431b-aa49-4b09-b3f4-7258c58177fa
+
+
