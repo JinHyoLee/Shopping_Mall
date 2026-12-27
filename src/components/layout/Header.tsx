@@ -1,11 +1,17 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { BRAND } from '../../config/brand';
 
 export default function Header() {
   const navigate = useNavigate();
   const [params] = useSearchParams();
-  const [keyword, setKeyword] = useState(params.get('q') ?? '');
+  const urlKeyword = params.get('q') ?? '';
+  const [keyword, setKeyword] = useState(urlKeyword);
+
+  // 주소의 검색어가 바뀌면(뒤로 가기, 다른 페이지 이동) 검색창 글자도 맞춰 바꿈
+  useEffect(() => {
+    setKeyword(urlKeyword);
+  }, [urlKeyword]);
 
   const cartCount = 0; // 4단계(장바구니)에서 실제 개수로 연결
 
